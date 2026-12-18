@@ -1,0 +1,24 @@
+<dialog id="loan" aria-labelledby="loanTitle">
+  <button id="closeLoan" aria-label="Close calculator">×</button>
+  <small>HOME LOAN / REPRICING</small>
+  <h2 id="loanTitle">Compare loan rates</h2>
+  <p>User 1’s example · Edit the figures to try another loan. Both rates stay fixed for the same remaining term.</p>
+  <form autocomplete="off">
+    <label>Outstanding (₹)<input name="principal" type="number" required min="1" max="99999999999" step="0.01"></label>
+    <label>Months left<input name="months" type="number" required min="1" max="600"></label>
+    <label>Current rate (% p.a.)<input name="currentRate" type="number" required min="0" max="100" step="0.001"></label>
+    <label>New rate (% p.a.)<input name="proposedRate" type="number" required min="0" max="100" step="0.001"></label>
+    <label>Upfront fees (₹)<input name="fee" type="number" required min="0" max="99999999999" step="0.01"></label>
+    <button id="resetLoan" type="button">Reset example</button>
+  </form>
+  <p id="loanError" role="alert"></p>
+  <div id="loanResults" aria-live="polite">
+    <div class="summary"><div><small id="netLabel"></small><strong id="net"></strong></div></div>
+    <div class="line">Current → new EMI <span id="emis"></span></div>
+    <div class="line"><span id="monthly"></span><div id="monthlyLabel"></div></div>
+    <div class="line"><span id="interest"></span><div id="interestLabel"></div></div>
+    <div class="line">Break-even <span id="recovery"></span></div>
+    <p>Rounded to the nearest rupee. Break-even is the first month cumulative EMI savings cover the fees. This example assumes a hypothetical rate, independent of the LIFT score.</p>
+    <details><summary>View rate review email draft</summary><p id="draft"></p></details>
+  </div>
+</dialog>

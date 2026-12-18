@@ -1,0 +1,54 @@
+<dialog id="simulator" aria-labelledby="scenarioName">
+  <div class="simHead">
+    <h2 id="scenarioName"></h2>
+    <button type="button" id="resetScenario">Reset</button>
+    <button id="closeScenario" aria-label="Close simulator">×</button>
+  </div>
+  <div class="simGrid">
+    <div class="simStats" aria-live="polite">
+      <div class="scoreHead"><small>LIFT ESTIMATE</small><b id="difference"></b></div>
+      <figure aria-label="Current and simulated scores on a 300 to 900 scale">
+        <div class="scoreBar">Current <div><i id="currentBar"></i></div><strong id="original"></strong></div>
+        <div class="scoreBar">Simulated <div><i id="projectedBar"></i></div><strong id="estimate"></strong></div>
+        <div class="axis"><span>300</span><span>600</span><span>900</span></div>
+      </figure>
+      <div class="usageLine">Card utilization <span id="usage"></span></div>
+      <div id="outstanding"></div>
+      <div id="capNote"></div>
+      <div id="reference"></div>
+    </div>
+    <form autocomplete="off">
+    <div class="adjust">
+      <label for="paydownValue">Card repayment (₹)</label>
+      <input type="range" name="paydown" min="0" max="0" step="1" value="0" aria-label="Card repayment (₹) slider">
+      <input type="number" id="paydownValue" data-for="paydown" min="0" max="0" step="1" value="0" inputmode="numeric" required>
+    </div>
+    <div class="adjust">
+      <label for="limitIncreaseValue">Limit increase (₹)</label>
+      <input type="range" name="limitIncrease" min="0" max="200000" step="1" value="0" aria-label="Limit increase (₹) slider">
+      <input type="number" id="limitIncreaseValue" data-for="limitIncrease" min="0" max="200000" step="1" value="0" inputmode="numeric" required>
+    </div>
+    <div class="adjust">
+      <label for="newEnquiriesValue">New enquiries</label>
+      <input type="range" name="newEnquiries" min="0" max="6" step="1" value="0" aria-label="New enquiries slider">
+      <input type="number" id="newEnquiriesValue" data-for="newEnquiries" min="0" max="6" step="1" value="0" inputmode="numeric" required>
+    </div>
+    <div class="adjust">
+      <label for="missedEmisValue">Missed EMIs</label>
+      <input type="range" name="missedEmis" min="0" max="4" step="1" value="0" aria-label="Missed EMIs slider">
+      <input type="number" id="missedEmisValue" data-for="missedEmis" min="0" max="4" step="1" value="0" inputmode="numeric" required>
+    </div>
+    <div class="adjust">
+      <label for="elapsedMonthsValue">On-time months</label>
+      <input type="range" name="elapsedMonths" min="0" max="24" step="1" value="0" aria-label="On-time months slider">
+      <input type="number" id="elapsedMonthsValue" data-for="elapsedMonths" min="0" max="24" step="1" value="0" inputmode="numeric" required>
+    </div>
+    <div class="adjust">
+      <label for="anchorScore">Actual CIBIL score (optional)</label>
+      <input type="number" id="anchorScore" name="anchor" min="300" max="900" placeholder="300–900" inputmode="numeric" aria-describedby="reference">
+    </div>
+    <div id="inputNotice" role="status"></div>
+    </form>
+  </div>
+  <p>Illustrative estimates only. On-time months add account age and keep past missed payments on record.</p>
+</dialog>
