@@ -1,0 +1,22 @@
+{
+  "name": "sure-lift",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m uvicorn server.app:app --host 127.0.0.1 --port 3000",
+    "preview": "node server/preview.js",
+    "legacy": "node server/start.js",
+    "build": "node server/preview.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
